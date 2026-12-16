@@ -3,20 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10141c">
-    <title>Візуальний мудборд — MotoRia</title>
+    <meta name="theme-color" content="#10130f">
+    <title>Каталог — MotoRia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
         color-scheme: dark;
-        font-family: Arial, Helvetica, sans-serif;
-        background: #10141c;
+        font-family: "DM Sans", Arial, sans-serif;
+        background: #10130f;
         color: #f7f8fa;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
-        --orange: #f04d13;
-        --panel: #151b25;
-        --line: #222c3a;
+        --orange: #f06a35;
+        --panel: #191d18;
+        --muted: #a5ab9f;
+        --line: rgba(236, 242, 224, 0.12);
+        --surface: rgba(27, 32, 25, 0.86);
+        --lime: #d0f27a;
       }
 
       * {
@@ -24,443 +30,2625 @@
       }
 
       body {
-        min-width: 320px;
+        min-width: min(320px, 100%);
         min-height: 100vh;
         margin: 0;
-        padding: clamp(24px, 4.8vw, 64px) clamp(20px, 4.8vw, 64px) 72px;
+        padding: clamp(20px, 4vw, 52px);
+        line-height: 1.55;
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(147, 183, 77, 0.1), transparent 36%),
+          radial-gradient(ellipse at 90% 35%, rgba(240, 106, 53, 0.07), transparent 32%),
+          #10130f;
       }
 
-      .moodboard {
-        width: min(100%, 1440px);
+      button,
+      a {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--lime);
+        outline-offset: 4px;
+      }
+
+      .catalog {
+        width: min(100%, 1280px);
+        min-height: calc(100vh - clamp(40px, 8vw, 104px));
         margin: 0 auto;
-      }
-
-      h1 {
-        margin: 0 0 32px;
-        font-size: clamp(28px, 3vw, 40px);
-        font-weight: 800;
-        letter-spacing: -0.045em;
-        line-height: 1.1;
-      }
-
-      .board {
-        display: grid;
-        grid-template-columns: 1.42fr 0.95fr 1.08fr;
-        grid-template-rows: repeat(2, minmax(220px, 1fr));
-        gap: 18px;
-      }
-
-      .tile {
-        position: relative;
-        min-width: 0;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        background: var(--panel);
-      }
-
-      .store-preview {
-        grid-row: span 2;
         display: flex;
         flex-direction: column;
-        min-height: 536px;
-        background: #f6f6f6;
-        color: #151719;
       }
 
-      .tile-label {
-        position: absolute;
-        z-index: 2;
-        top: 13px;
-        left: 13px;
-        padding: 7px 13px 6px;
-        border: 1px solid rgba(240, 77, 19, 0.62);
-        border-radius: 999px;
-        background: rgba(21, 22, 25, 0.88);
-        color: var(--orange);
-        font-size: 12px;
-        font-weight: 800;
-        line-height: 1;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .store-preview .tile-label {
-        top: 14px;
-        left: 14px;
-      }
-
-      .store-topline {
+      .topbar,
+      .catalog-footer,
+      .controls,
+      .brand-row,
+      .slide-heading,
+      .cover-copy,
+      .image-copy {
         display: flex;
-        height: 25px;
         align-items: center;
-        justify-content: center;
-        gap: 10px;
-        border-bottom: 1px solid #e6e6e6;
-        background: #fff;
-        color: #4e5256;
-        font-size: 6px;
       }
 
-      .store-topline strong {
-        padding: 3px 7px;
-        border-radius: 2px;
-        background: #29b3c4;
-        color: white;
-        font-size: 6px;
-      }
-
-      .store-nav {
-        display: flex;
-        height: 38px;
-        align-items: center;
-        justify-content: space-around;
-        border-bottom: 1px solid #e5e5e5;
-        background: #fff;
-        color: #333;
-        font-size: 7px;
-        font-weight: 700;
-      }
-
-      .store-nav .store-wordmark {
-        color: #151719;
-        font-size: 10px;
-        font-weight: 900;
-        letter-spacing: -0.5px;
-      }
-
-      .store-nav .store-wordmark span {
-        color: var(--orange);
-      }
-
-      .store-hero {
+      .topbar {
         position: relative;
-        display: flex;
-        min-height: 138px;
-        align-items: center;
-        padding: 24px 15%;
-        background:
-          linear-gradient(90deg, rgba(17, 22, 27, 0.72), rgba(17, 22, 27, 0.05)),
-          url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85") center 55% / cover;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 30px;
+        padding: 13px 17px 13px 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(25, 29, 24, 0.78);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(16px);
+      }
+
+      .wordmark {
         color: #fff;
-      }
-
-      .store-hero h2 {
-        max-width: 125px;
-        margin: 0 0 10px;
-        font-size: clamp(11px, 1.2vw, 17px);
-        line-height: 1.15;
-      }
-
-      .store-hero p {
-        margin: 0;
-        color: #d6dce1;
-        font-size: 8px;
-      }
-
-      .store-hero a {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 6px 13px;
-        border-radius: 2px;
-        background: #83d51b;
-        color: #111;
-        font-size: 7px;
-        font-weight: 800;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: -0.08em;
         text-decoration: none;
       }
 
-      .store-filter {
-        display: flex;
-        min-height: 42px;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 12px;
-        background: #fff;
-        box-shadow: 0 3px 7px rgba(0, 0, 0, 0.09);
+      .wordmark span {
+        color: var(--lime);
       }
 
-      .store-filter span {
-        flex: 1;
-        padding: 7px 6px;
-        border: 1px solid #ececec;
-        color: #52565a;
-        font-size: 6px;
-      }
-
-      .store-filter span:first-child {
-        color: #17191b;
-        font-weight: 700;
-      }
-
-      .store-filter b {
-        padding: 7px 9px;
-        background: #111;
-        color: #fff;
-        font-size: 6px;
-      }
-
-      .store-content {
-        flex: 1;
-        padding: 17px 14%;
-        background: #fafafa;
-      }
-
-      .store-section-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 10px;
-        font-size: 9px;
-        font-weight: 800;
-      }
-
-      .store-section-title small {
-        color: #677a8b;
-        font-size: 6px;
-        font-weight: 400;
-      }
-
-      .product-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-
-      .product {
-        display: grid;
-        min-height: 66px;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 5px;
-        padding: 5px;
-        background: #fff;
-        color: #272a2d;
-      }
-
-      .product-visual {
-        display: grid;
-        height: 43px;
-        place-items: center;
-        background: #f4f5f5;
-        color: #555c60;
-        font-size: 22px;
-      }
-
-      .product-copy {
-        font-size: 5px;
-        line-height: 1.6;
-      }
-
-      .product-copy strong {
-        display: block;
-        font-size: 6px;
-      }
-
-      .store-brands {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 5px;
-        margin-top: 9px;
-      }
-
-      .store-brands span {
-        display: grid;
-        min-height: 18px;
-        place-items: center;
-        background: #fff;
-        color: #42464a;
-        font-size: 5px;
-        font-weight: 900;
-      }
-
-      .photo-tile {
-        background-position: center;
-        background-size: cover;
-      }
-
-      .photo-tile::after {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(10, 12, 15, 0.05), rgba(10, 12, 15, 0.1));
-        content: "";
-        pointer-events: none;
-      }
-
-      .ride-tile {
-        background-image: url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85");
-      }
-
-      .enduro-tile {
-        background-image: url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85");
-        background-position: center 58%;
-      }
-
-      .brand-tile {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: clamp(22px, 3vw, 36px);
-        background: linear-gradient(135deg, #161c26, #11161f);
-      }
-
+      .topbar-note,
       .eyebrow {
-        margin: 0 0 8px;
-        color: var(--orange);
+        color: var(--muted);
         font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.035em;
+        font-weight: 700;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
       }
 
-      .brand-tile h2 {
-        max-width: 310px;
-        margin: 0 0 12px;
-        font-size: clamp(21px, 2.1vw, 28px);
-        font-weight: 750;
-        letter-spacing: -0.035em;
-        line-height: 1.14;
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
       }
 
-      .brand-tile p:last-child {
-        max-width: 360px;
-        margin: 0;
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .site-nav button {
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: #c5cbbf;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .site-nav button:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--lime);
+      }
+
+      .account-button {
+        padding: 10px 17px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .account-button:hover {
+        border-color: var(--lime);
+        background: rgba(208, 242, 122, 0.08);
+      }
+
+      .cart-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .cart-button:hover {
+        border-color: var(--lime);
+        background: rgba(208, 242, 122, 0.08);
+      }
+
+      .cart-count {
+        display: inline-grid;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--lime);
+        color: #141810;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .viewer {
+        position: relative;
+        flex: 1;
+        min-height: 570px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--panel);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+        touch-action: pan-y;
+      }
+
+      .slide {
+        min-height: 570px;
+        height: 100%;
+        padding: clamp(28px, 6vw, 76px);
+      }
+
+      .slide[hidden] {
+        display: none;
+      }
+
+      .slide.is-forward {
+        animation: turn-forward 360ms ease both;
+      }
+
+      .slide.is-back {
+        animation: turn-back 360ms ease both;
+      }
+
+      @keyframes turn-forward {
+        from { opacity: 0; transform: translateX(28px) rotateY(-3deg); }
+        to { opacity: 1; transform: translateX(0) rotateY(0); }
+      }
+
+      @keyframes turn-back {
+        from { opacity: 0; transform: translateX(-28px) rotateY(3deg); }
+        to { opacity: 1; transform: translateX(0) rotateY(0); }
+      }
+
+      .cover {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        isolation: isolate;
+        background: url("https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=1200&auto=format&fit=crop&q=85") center 55% / cover;
+      }
+
+      .cover::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(8, 12, 17, 0.92), rgba(8, 12, 17, 0.48) 55%, rgba(8, 12, 17, 0.04)), linear-gradient(0deg, rgba(8, 12, 17, 0.5), transparent 65%);
+        content: "";
+      }
+
+      .cover-copy {
+        max-width: 680px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: var(--lime);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin-bottom: 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(42px, 8vw, 94px);
+        font-weight: 900;
+        letter-spacing: -0.075em;
+        line-height: 0.96;
+      }
+
+      .cover-copy > p:not(.eyebrow) {
+        max-width: 480px;
+        margin-bottom: 28px;
+        color: #d6dce1;
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.6;
+      }
+
+      .text-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: var(--orange);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        text-transform: uppercase;
+        box-shadow: 0 8px 28px rgba(240, 106, 53, 0.2);
+        transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .text-link:hover {
+        transform: translateY(-2px);
+        background: #fb7b48;
+        box-shadow: 0 12px 36px rgba(240, 106, 53, 0.3);
+      }
+
+      .categories-page,
+      .brands-page {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .categories-page {
+        overflow-y: auto;
+      }
+
+      .slide-heading {
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .slide-heading .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .slide-heading h2,
+      .ride-copy h2,
+      .brands-copy h2 {
+        margin-bottom: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 5vw, 56px);
+        font-weight: 850;
+        letter-spacing: -0.06em;
+        line-height: 1.02;
+      }
+
+      .slide-count {
+        flex: 0 0 auto;
         color: #a7b2c0;
+        font-size: 13px;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .category-card {
+        position: relative;
+        overflow: hidden;
+        display: block;
+        width: 100%;
+        min-height: 150px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(145deg, rgba(38, 45, 34, 0.88), rgba(25, 29, 24, 0.94));
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 180ms ease, transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .category-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(208, 242, 122, 0.55);
+        background: linear-gradient(145deg, rgba(48, 59, 37, 0.96), rgba(27, 32, 25, 0.98));
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      }
+
+      .category-icon {
+        display: block;
+        margin-bottom: 20px;
+        color: var(--lime);
+        font-size: 25px;
+      }
+
+      .category-card h3 {
+        margin: 0 0 7px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 17px;
+      }
+
+      .category-card p,
+      .slide-description {
+        margin: 0;
+        color: var(--muted);
         font-size: 14px;
         line-height: 1.55;
       }
 
-      .parts-tile {
-        background-image: url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85");
-        background-position: center 72%;
-        filter: grayscale(1);
+      .ride-page {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+        gap: clamp(28px, 6vw, 80px);
       }
 
-      @media (max-width: 900px) {
-        .board {
-          grid-template-columns: 1.15fr 1fr;
-          grid-template-rows: repeat(3, minmax(230px, auto));
+      .ride-copy .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      .ride-copy h2 {
+        max-width: 420px;
+        margin-bottom: 16px;
+      }
+
+      .ride-copy .slide-description {
+        max-width: 400px;
+        margin-bottom: 24px;
+      }
+
+      .ride-images {
+        display: grid;
+        min-height: 390px;
+        grid-template-columns: 1fr 0.72fr;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .ride-image {
+        position: relative;
+        display: flex;
+        min-height: 260px;
+        align-items: flex-end;
+        overflow: hidden;
+        border-radius: 10px;
+        background-position: center;
+        background-size: cover;
+      }
+
+      .ride-image:first-child {
+        background-image: url("../assets/motorcycles/husqvarna-701-enduro.png");
+        background-position: center 58%;
+      }
+
+      .ride-image:last-child {
+        margin-top: 50px;
+        background-image: url("../assets/motorcycles/yamaha-yz125.png");
+        background-position: center 72%;
+      }
+
+      .image-copy {
+        width: 100%;
+        min-height: 72px;
+        align-items: flex-end;
+        padding: 14px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .brands-copy {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+      }
+
+      .brands-copy h2 {
+        max-width: 460px;
+        margin-bottom: 16px;
+      }
+
+      .brands-copy .slide-description {
+        max-width: 390px;
+        margin-bottom: 25px;
+      }
+
+      .brand-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .brand-list span {
+        display: grid;
+        min-height: 64px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #e6e9ed;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(11px, 1.3vw, 15px);
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .catalog-footer {
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 20px;
+      }
+
+      .catalog-footer[hidden],
+      .category-detail[hidden] {
+        display: none;
+      }
+
+      .site-footer {
+        margin: 36px calc(-1 * clamp(20px, 4vw, 52px)) 0;
+        padding: 48px clamp(20px, 4vw, 52px) 24px;
+        border-top: 1px solid var(--line);
+        background: rgba(13, 16, 13, 0.88);
+      }
+
+      .site-footer-inner {
+        width: min(100%, 1280px);
+        margin: 0 auto;
+      }
+
+      .site-footer {
+        margin-right: -14px;
+        margin-left: -14px;
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      .footer-main {
+        display: grid;
+        grid-template-columns: minmax(190px, 1.25fr) repeat(2, minmax(130px, 0.8fr)) minmax(260px, 1.4fr);
+        gap: 36px;
+        padding-bottom: 36px;
+      }
+
+      .footer-brand-copy {
+        max-width: 290px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .footer-heading {
+        margin: 0 0 16px;
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+      }
+
+      .footer-links button,
+      .footer-socials a {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 13px;
+        text-align: left;
+        text-decoration: none;
+        transition: color 180ms ease;
+      }
+
+      .footer-links button:hover,
+      .footer-socials a:hover {
+        color: var(--lime);
+      }
+
+      .footer-download {
+        display: grid;
+        grid-template-columns: 1fr 92px;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .footer-download p {
+        margin: 0 0 13px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .download-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .download-badge {
+        display: grid;
+        gap: 1px;
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .download-badge small {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 500;
+      }
+
+      .qr-placeholder {
+        display: grid;
+        width: 92px;
+        place-items: center;
+        gap: 2px;
+        padding: 6px;
+        border-radius: 10px;
+        background: #f7f8fa;
+      }
+
+      .qr-placeholder svg {
+        display: block;
+        width: 68px;
+        height: 68px;
+      }
+
+      .qr-placeholder span {
+        color: #10130f;
+        font-size: 8px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .footer-socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-social-area {
+        display: grid;
+        justify-items: end;
+        gap: 8px;
+      }
+
+      .footer-placeholder-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .info-page {
+        padding: clamp(30px, 6vw, 76px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--panel);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+      }
+
+      .info-page[hidden] {
+        display: none;
+      }
+
+      .info-page .eyebrow {
+        margin-bottom: 12px;
+      }
+
+      .info-page h2 {
+        max-width: 720px;
+        margin: 0 0 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(32px, 6vw, 58px);
+        letter-spacing: -0.06em;
+      }
+
+      .info-description {
+        max-width: 700px;
+        margin: 0 0 24px;
+        color: #d6dce1;
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .info-points {
+        display: grid;
+        max-width: 720px;
+        gap: 12px;
+        margin: 0;
+        padding-left: 22px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .info-points li::marker {
+        color: var(--lime);
+      }
+
+      .info-notice {
+        max-width: 720px;
+        margin: 24px 0 0;
+        padding: 14px 16px;
+        border-left: 3px solid var(--lime);
+        border-radius: 0 12px 12px 0;
+        background: rgba(208, 242, 122, 0.06);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .controls {
+        gap: 10px;
+      }
+
+      .nav-button {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface);
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+
+      .nav-button:hover:not(:disabled) {
+        border-color: var(--lime);
+        background: rgba(208, 242, 122, 0.08);
+      }
+
+      .nav-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+      }
+
+      .pagination {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .page-dot {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #4a5360;
+        cursor: pointer;
+      }
+
+      .page-dot[aria-current="step"] {
+        width: 26px;
+        border-radius: 9px;
+        background: var(--lime);
+      }
+
+      .page-status {
+        min-width: 68px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: right;
+      }
+
+      .photo-credit {
+        margin: 12px 0 0;
+        color: #858d80;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .photo-credit a {
+        color: #b5bdab;
+      }
+
+      .category-detail {
+        padding: clamp(24px, 5vw, 58px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(28, 33, 26, 0.98), rgba(20, 24, 19, 0.98));
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+      }
+
+      .detail-back {
+        margin: 0 0 24px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--lime);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .detail-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 26px;
+      }
+
+      .detail-heading .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .detail-heading h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(30px, 5vw, 52px);
+        letter-spacing: -0.06em;
+      }
+
+      #detail-title:focus,
+      #info-title:focus {
+        outline: none;
+      }
+
+      .demo-note {
+        max-width: 280px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: right;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .product-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(155deg, rgba(36, 42, 33, 0.9), rgba(24, 28, 23, 0.98));
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(208, 242, 122, 0.32);
+        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.26);
+      }
+
+      .product-card img {
+        display: block;
+        width: 100%;
+        height: clamp(170px, 22vw, 255px);
+        object-fit: cover;
+        background: #252e3a;
+        transition: transform 350ms ease, filter 350ms ease;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.035);
+        filter: saturate(1.08);
+      }
+
+      .product-photo,
+      .product-detail-figure {
+        position: relative;
+      }
+
+      .product-info {
+        padding: 16px;
+      }
+
+      .product-info h3 {
+        margin: 0 0 8px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 16px;
+      }
+
+      .product-info p {
+        margin: 0 0 13px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .product-price {
+        color: var(--lime);
+        font-size: 21px;
+        font-weight: 800;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product-info .product-price {
+        margin-top: auto;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .product-open {
+        width: 100%;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgba(208, 242, 122, 0.18);
+        border-radius: 999px;
+        background: rgba(208, 242, 122, 0.08);
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+      }
+
+      .product-actions {
+        display: grid;
+        width: 100%;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .product-open:hover {
+        transform: translateY(-1px);
+        border-color: var(--lime);
+        background: var(--lime);
+        color: #141810;
+      }
+
+      .product-open:focus-visible {
+        outline-color: var(--lime);
+      }
+
+      .product-add,
+      .cart-remove {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--lime);
+        border-radius: 999px;
+        background: var(--lime);
+        color: #141810;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 800;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .product-add:hover,
+      .cart-remove:hover {
+        transform: translateY(-1px);
+        background: #e0ff9a;
+      }
+
+      .product-detail-add {
+        min-width: min(100%, 240px);
+        margin-top: 8px;
+      }
+
+      .product-detail {
+        padding: clamp(24px, 5vw, 58px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(28, 33, 26, 0.98), rgba(20, 24, 19, 0.98));
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+      }
+
+      .product-detail-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+        align-items: start;
+        gap: clamp(24px, 5vw, 56px);
+      }
+
+      .product-detail-image {
+        display: block;
+        width: 100%;
+        max-height: 540px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #252e3a;
+        object-fit: cover;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+      }
+
+      .product-detail-figure {
+        min-width: 0;
+      }
+
+      .product-detail-copy h2 {
+        margin: 0 0 14px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(28px, 4vw, 44px);
+        letter-spacing: -0.05em;
+      }
+
+      .product-detail-price {
+        margin-bottom: 12px;
+        color: var(--lime);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 900;
+      }
+
+      .product-detail-description {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .product-detail-copy h3 {
+        margin: 24px 0 10px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 16px;
+      }
+
+      .spec-list {
+        display: grid;
+        grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .spec-list dt,
+      .spec-list dd {
+        margin: 0;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .spec-list dt {
+        padding-right: 12px;
+        color: var(--muted);
+      }
+
+      .spec-list dd {
+        color: #eef2e6;
+        font-weight: 700;
+      }
+
+      .product-detail-copy .info-notice {
+        margin-top: 20px;
+      }
+
+      .category-detail[hidden],
+      .product-detail[hidden] {
+        display: none;
+      }
+
+      .cart-dialog {
+        width: min(calc(100% - 32px), 620px);
+        max-height: min(80vh, 760px);
+        padding: 0;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: #191d18;
+        color: #f7f8fa;
+        box-shadow: 0 24px 90px rgba(0, 0, 0, 0.6);
+      }
+
+      .cart-dialog::backdrop {
+        background: rgba(5, 8, 12, 0.78);
+        backdrop-filter: blur(4px);
+      }
+
+      .cart-content {
+        padding: clamp(20px, 5vw, 32px);
+      }
+
+      .cart-header,
+      .cart-item,
+      .cart-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .cart-header {
+        margin-bottom: 20px;
+      }
+
+      .cart-header h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(24px, 5vw, 32px);
+        letter-spacing: -0.04em;
+      }
+
+      .cart-close {
+        flex: 0 0 auto;
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.035);
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .cart-items {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .cart-item {
+        min-width: 0;
+        justify-content: flex-start;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .cart-item img {
+        flex: 0 0 auto;
+        width: 68px;
+        height: 68px;
+        border-radius: 9px;
+        background: #252e3a;
+        object-fit: cover;
+      }
+
+      .cart-item-copy {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cart-item-copy h3 {
+        margin: 0 0 4px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
+      }
+
+      .cart-item-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .cart-remove {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 0 12px;
+        border-color: var(--line);
+        background: transparent;
+        color: #f7f8fa;
+      }
+
+      .cart-remove:hover {
+        border-color: #ff9a75;
+        background: rgba(240, 106, 53, 0.14);
+        color: #fff;
+      }
+
+      .cart-empty {
+        margin: 0;
+        padding: 28px 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .cart-total {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-weight: 800;
+      }
+
+      .cart-total strong {
+        color: var(--lime);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+      }
+
+      .cart-checkout {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 12px;
+        background: #00a94f;
+        color: #fff;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 800;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .cart-checkout:hover {
+        transform: translateY(-1px);
+        background: #00bc59;
+      }
+
+      .cart-checkout[hidden] {
+        display: none;
+      }
+
+      .cart-notice {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .checkout-view[hidden],
+      .checkout-feedback[hidden] {
+        display: none;
+      }
+
+      .checkout-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .checkout-header h3 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(20px, 4vw, 26px);
+      }
+
+      .checkout-back {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .checkout-summary {
+        margin-bottom: 20px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .checkout-summary h4 {
+        margin: 0 0 10px;
+        font-size: 14px;
+      }
+
+      .checkout-summary-list {
+        display: grid;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 12px;
+        list-style: none;
+      }
+
+      .checkout-summary-total {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .checkout-summary-total strong {
+        color: var(--lime);
+      }
+
+      .checkout-form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .checkout-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .checkout-form label {
+        display: grid;
+        min-width: 0;
+        gap: 7px;
+        color: #d6dce1;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .checkout-form input,
+      .checkout-form select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #11140f;
+        color: #fff;
+        font: inherit;
+      }
+
+      .checkout-form input:focus,
+      .checkout-form select:focus {
+        border-color: var(--lime);
+        outline: 2px solid rgba(208, 242, 122, 0.18);
+      }
+
+      .checkout-form select:invalid {
+        color: var(--muted);
+      }
+
+      .checkout-delivery-note,
+      .checkout-privacy-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .checkout-feedback {
+        margin: 0;
+        padding: 12px;
+        border: 1px solid rgba(208, 242, 122, 0.3);
+        border-radius: 11px;
+        background: rgba(208, 242, 122, 0.08);
+        color: #e6f4ce;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .checkout-submit {
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: #00a94f;
+        color: #fff;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 800;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .checkout-submit:hover {
+        transform: translateY(-1px);
+        background: #00bc59;
+      }
+
+      .auth-dialog {
+        width: min(calc(100% - 32px), 440px);
+        padding: 0;
+        overflow: visible;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: #191d18;
+        color: #f7f8fa;
+        box-shadow: 0 24px 90px rgba(0, 0, 0, 0.6);
+      }
+
+      .auth-dialog::backdrop {
+        background: rgba(5, 8, 12, 0.78);
+        backdrop-filter: blur(4px);
+      }
+
+      .auth-content {
+        padding: 30px;
+      }
+
+      .auth-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .auth-header .eyebrow {
+        margin-bottom: 8px;
+      }
+
+      .auth-header h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 28px;
+        letter-spacing: -0.04em;
+      }
+
+      .auth-close {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.035);
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .auth-close:hover {
+        border-color: var(--lime);
+        background: rgba(208, 242, 122, 0.08);
+      }
+
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .auth-tab {
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .auth-tab[aria-selected="true"] {
+        border-color: rgba(208, 242, 122, 0.42);
+        background: rgba(208, 242, 122, 0.1);
+        color: #fff;
+      }
+
+      .auth-form {
+        display: grid;
+        gap: 15px;
+      }
+
+      .auth-form[hidden] {
+        display: none;
+      }
+
+      .auth-form label {
+        display: grid;
+        gap: 7px;
+        color: #d6dce1;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .auth-form input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #11140f;
+        color: #fff;
+        font: inherit;
+      }
+
+      .auth-form input:focus {
+        border-color: var(--lime);
+        outline: 2px solid rgba(208, 242, 122, 0.18);
+      }
+
+      .auth-submit {
+        min-height: 46px;
+        margin-top: 5px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 800;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .auth-submit:hover {
+        transform: translateY(-1px);
+        background: #fb7b48;
+      }
+
+      .auth-message {
+        margin: 16px 0 0;
+        color: #ffb18f;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 18px 14px 22px;
         }
 
-        .store-preview {
-          grid-row: span 2;
-          min-height: 490px;
+        .catalog {
+          min-height: calc(100vh - 40px);
         }
 
-        .brand-tile {
+        .topbar {
+          margin-bottom: 14px;
+          padding: 12px 13px;
+        }
+
+        .viewer,
+        .slide {
+          min-height: 590px;
+        }
+
+        .slide {
+          padding: 26px 22px;
+        }
+
+        .topbar-note {
+          font-size: 10px;
+          text-align: right;
+        }
+
+        .topbar {
+          flex-wrap: wrap;
+        }
+
+        .topbar-actions {
+          flex: 1;
+          justify-content: flex-end;
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+
+        .site-nav {
+          width: 100%;
+          order: 1;
+          max-width: 100%;
+          justify-content: space-between;
+          gap: 0;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .site-nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .site-nav button {
+          flex: 0 0 auto;
+          padding-right: 7px;
+          padding-left: 7px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+
+        .account-button {
+          padding: 8px 10px;
+          font-size: 12px;
+        }
+
+        .category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .category-card {
+          min-height: 135px;
+          padding: 16px;
+        }
+
+        .category-icon {
+          margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+          font-size: 15px;
+        }
+
+        .category-card p {
+          font-size: 12px;
+        }
+
+        .slide-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 20px;
+        }
+
+        .ride-page {
+          align-content: center;
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .ride-images {
+          min-height: 280px;
+          grid-template-columns: 1fr 0.72fr;
+        }
+
+        .ride-image {
           min-height: 230px;
         }
-      }
 
-      @media (max-width: 600px) {
-        body {
-          padding: 32px 18px 48px;
+        .ride-image:last-child {
+          margin-top: 28px;
         }
 
-        h1 {
-          max-width: 320px;
-          margin-bottom: 22px;
-          font-size: 30px;
-        }
-
-        .board {
+        .brands-copy {
           grid-template-columns: 1fr;
-          grid-template-rows: auto;
+          gap: 28px;
+        }
+
+        .brand-list {
+          gap: 8px;
+        }
+
+        .brand-list span {
+          min-height: 54px;
+        }
+
+        .footer-main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px 20px;
+        }
+
+        .footer-download {
+          grid-column: 1 / -1;
+        }
+
+        .footer-bottom {
+          align-items: flex-start;
+          flex-direction: column;
           gap: 14px;
         }
 
-        .store-preview {
-          grid-row: auto;
-          min-height: 430px;
+        .footer-social-area {
+          justify-items: start;
         }
 
-        .store-content {
-          padding-right: 8%;
-          padding-left: 8%;
+        .catalog-footer {
+          padding-top: 14px;
         }
 
-        .photo-tile,
-        .brand-tile {
-          min-height: 245px;
+        .controls {
+          gap: 7px;
         }
 
-        .brand-tile {
-          padding: 28px;
+        .nav-button {
+          width: 42px;
+          height: 42px;
+        }
+
+        .page-status {
+          min-width: 56px;
+          font-size: 12px;
+        }
+
+        .detail-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .demo-note {
+          text-align: left;
+        }
+
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .product-detail-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .product-card img {
+          height: 135px;
+        }
+
+        .product-detail-image {
+          max-height: 360px;
+        }
+
+        .product-info {
+          padding: 12px;
+        }
+
+        .product-info h3 {
+          font-size: 14px;
+        }
+
+        .product-info p {
+          font-size: 12px;
+        }
+
+        .product-price {
+          font-size: 16px;
+        }
+
+        .auth-content {
+          padding: 24px 20px;
+        }
+      }
+
+      @media (min-width: 701px) and (max-width: 900px) {
+        .footer-main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+        }
+
+        .footer-download {
+          grid-column: 1 / -1;
+        }
+
+        .detail-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .demo-note {
+          text-align: left;
+        }
+
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .product-detail-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .checkout-fields {
+          grid-template-columns: 1fr;
+        }
+
+        .cart-item {
+          flex-wrap: wrap;
+        }
+
+        .cart-remove {
+          margin-left: auto;
+        }
+
+        .pagination {
+          gap: 5px;
+        }
+
+        .page-dot {
+          width: 7px;
+          height: 7px;
+        }
+
+        .page-dot[aria-current="step"] {
+          width: 20px;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-detail-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .product-card {
+          display: grid;
+          grid-template-columns: 40% 1fr;
+        }
+
+        .product-card img {
+          height: 100%;
+          min-height: 130px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
   <body>
-    <main class="moodboard">
-      <h1>ВІЗУАЛЬНИЙ МУДБОРД</h1>
-
-      <section class="board" aria-label="Візуальний напрямок бренду MotoRia">
-        <article class="tile store-preview" aria-label="Інтерфейс каталогу MotoRia">
-          <span class="tile-label">Інтерфейс сайту</span>
-          <div class="store-topline">
-            <span>Доставка по Україні</span>
-            <span>Допомога покупцям</span>
-            <strong>Знижки сезону</strong>
-            <span>UA / ₴</span>
-          </div>
-          <nav class="store-nav" aria-label="Категорії магазину">
-            <span class="store-wordmark">MOTO<span>RIA</span></span>
-            <span>Мотоцикли</span>
-            <span>Екіпірування</span>
-            <span>Запчастини</span>
-            <span>Бренди</span>
-            <span>♡　⌕　▣</span>
+    <main class="catalog">
+      <header class="topbar">
+        <a class="wordmark" href="#cover" aria-label="MotoRia — на початок каталогу">MOTO<span>RIA</span></a>
+        <div class="topbar-actions">
+          <nav class="site-nav" aria-label="Інформація магазину">
+            <button type="button" data-info="credit">Кредит</button>
+            <button type="button" data-info="offers">Акції</button>
+            <button type="button" data-info="delivery">Доставка</button>
+            <button type="button" data-info="contacts">Контакти</button>
           </nav>
-          <div class="store-hero">
+          <button class="cart-button" id="open-cart" type="button" aria-label="Кошик: 0 товарів">
+            Кошик <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+          </button>
+          <button class="account-button" id="open-auth" type="button">Увійти</button>
+        </div>
+      </header>
+
+      <section class="viewer" aria-label="Каталог MotoRia" aria-roledescription="карусель">
+        <article class="slide cover" id="cover" aria-roledescription="сторінка каталогу" aria-label="Обкладинка">
+          <div class="cover-copy">
+            <p class="eyebrow">Колекція MotoRia · мотоцикли та екіпірування</p>
+            <h1>Обери мотоцикл<br>для пригод.</h1>
+            <p>Ендуро, кросові мотоцикли й супермото — а також шоломи та екіпірування для кожної поїздки.</p>
+            <a class="text-link" href="#categories" data-go-to="1">Переглянути каталог <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </article>
+
+        <article class="slide categories-page" id="categories" aria-roledescription="сторінка каталогу" aria-label="Категорії товарів" hidden>
+          <div class="slide-heading">
             <div>
-              <h2>Твоя дорога. Твої правила.</h2>
-              <p>Знайди все для наступної пригоди</p>
-              <a href="#catalog">ОБРАТИ ЕКІПІРУВАННЯ</a>
+              <p class="eyebrow">Каталог MotoRia</p>
+              <h2>Обери категорію</h2>
             </div>
+            <span class="slide-count">02 / 04</span>
           </div>
-          <div class="store-filter" aria-hidden="true">
-            <span>Категорія</span>
-            <span>Бренд</span>
-            <span>Розмір</span>
-            <span>Ціна</span>
-            <b>ЗНАЙТИ</b>
-          </div>
-          <div class="store-content" id="catalog">
-            <h2 class="store-section-title">Популярні категорії <small>Дивитися всі　→</small></h2>
-            <div class="product-grid">
-              <div class="product"><span class="product-visual">⛑</span><span class="product-copy"><strong>Шоломи</strong>Інтеграли<br>Кросові</span></div>
-              <div class="product"><span class="product-visual">◈</span><span class="product-copy"><strong>Захист</strong>Рукавиці<br>Черепахи</span></div>
-              <div class="product"><span class="product-visual">◉</span><span class="product-copy"><strong>Шини</strong>Ендуро<br>Кросові</span></div>
-              <div class="product"><span class="product-visual">▥</span><span class="product-copy"><strong>Куртки</strong>Текстиль<br>Шкіра</span></div>
-              <div class="product"><span class="product-visual">⚙</span><span class="product-copy"><strong>Деталі</strong>Мотор<br>Трансмісія</span></div>
-              <div class="product"><span class="product-visual">⌁</span><span class="product-copy"><strong>Аксесуари</strong>Для мото<br>Для райдера</span></div>
-            </div>
-            <h2 class="store-section-title" style="margin-top: 15px">Популярні бренди <small>Усі бренди　→</small></h2>
-            <div class="store-brands" aria-label="Популярні бренди">
-              <span>FOX</span><span>AIROH</span><span>100%</span><span>ALPINESTARS</span><span>PIRELLI</span><span>HJC</span>
-              <span>DAINESE</span><span>O'NEAL</span><span>SCOTT</span><span>ACERBIS</span><span>SHOEI</span><span>LEATT</span>
-            </div>
+          <div class="category-grid">
+            <button class="category-card" type="button" data-category="enduro"><span class="category-icon" aria-hidden="true">🏍</span><h3>Ендуро</h3><p>Для подорожей і бездоріжжя</p></button>
+            <button class="category-card" type="button" data-category="motorcycleCross"><span class="category-icon" aria-hidden="true">⛰</span><h3>Кросові мотоцикли</h3><p>Мотокрос · ґрунтові траси</p></button>
+            <button class="category-card" type="button" data-category="supermoto"><span class="category-icon" aria-hidden="true">⚡</span><h3>Супермото</h3><p>Маневреність · місто й трек</p></button>
+            <button class="category-card" type="button" data-category="integral"><span class="category-icon" aria-hidden="true">⛑</span><h3>Інтегральні</h3><p>Повний захист · місто й траса</p></button>
+            <button class="category-card" type="button" data-category="cross"><span class="category-icon" aria-hidden="true">◈</span><h3>Кросові шоломи</h3><p>Ендуро · бездоріжжя</p></button>
+            <button class="category-card" type="button" data-category="modular"><span class="category-icon" aria-hidden="true">◉</span><h3>Модульні</h3><p>Підйомна підборідна частина</p></button>
+            <button class="category-card" type="button" data-category="open"><span class="category-icon" aria-hidden="true">⌁</span><h3>Відкриті</h3><p>Легкість · міські поїздки</p></button>
           </div>
         </article>
 
-        <article class="tile photo-tile ride-tile" aria-label="Мотоцикліст на швидкісній трасі">
-          <span class="tile-label">Драйв &amp; пил</span>
+        <article class="slide ride-page" aria-roledescription="сторінка каталогу" aria-label="Мотоцикли для кожного маршруту" hidden>
+          <div class="ride-copy">
+            <p class="eyebrow">Знайди свою посадку</p>
+            <h2>Мотоцикл для кожного маршруту</h2>
+            <p class="slide-description">Підбери ендуро для подорожей, кросовий мотоцикл для ґрунтових трас або супермото для міста й треку. У каталозі також є шоломи.</p>
+            <a class="text-link" href="#brands" data-go-to="3">Переглянути бренди <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+          <div class="ride-images" aria-label="Фото мотоциклів">
+            <div class="ride-image" role="img" aria-label="Ендуро-мотоцикл"><span class="image-copy">Готовий до пригод</span></div>
+            <div class="ride-image" role="img" aria-label="Кросовий мотоцикл"><span class="image-copy">Для ґрунтових трас</span></div>
+          </div>
         </article>
 
-        <article class="tile brand-tile">
-          <p class="eyebrow">Естетика бренду</p>
-          <h2>Екстрим, технологічність та надійність</h2>
-          <p>Темний контрастний UI підкреслює яскраві кольори мотоциклів та додає преміальності.</p>
-        </article>
-
-        <article class="tile photo-tile enduro-tile" aria-label="Ендуро-мотоцикл на бездоріжжі">
-          <span class="tile-label">Експедиція</span>
-        </article>
-
-        <article class="tile photo-tile parts-tile" aria-label="Деталі мотоцикла крупним планом">
-          <span class="tile-label">Деталі &amp; міць</span>
+        <article class="slide brands-page" id="brands" aria-roledescription="сторінка каталогу" aria-label="Популярні бренди" hidden>
+          <div class="brands-copy">
+            <div>
+              <p class="eyebrow">Перевірені бренди</p>
+              <h2>Бренди для райдерів</h2>
+              <p class="slide-description">Мотоцикли й екіпірування від брендів, яким довіряють райдери.</p>
+              <a class="text-link" href="#cover" data-go-to="0">На початок <span aria-hidden="true">&nbsp;↑</span></a>
+            </div>
+            <div class="brand-list" aria-label="Популярні бренди">
+            <span>KTM</span><span>HUSQVARNA</span><span>GASGAS</span>
+            <span>YAMAHA</span><span>KAYA</span><span>AIROH</span>
+            <span>HJC</span><span>SHOEI</span><span>AGV</span>
+            </div>
+          </div>
         </article>
       </section>
+
+      <section class="category-detail" id="category-detail" aria-labelledby="detail-title" hidden>
+        <button class="detail-back" id="back-to-categories" type="button">← Усі категорії</button>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Каталог MotoRia</p>
+            <h2 id="detail-title" tabindex="-1"></h2>
+          </div>
+          <p class="demo-note">Ціни для мотоциклів взяті з наданих знімків. Інші ціни й товари шоломів — приклади для демонстрації.</p>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="product-detail" id="product-detail" aria-labelledby="product-detail-title" hidden>
+        <button class="detail-back" id="back-to-products" type="button">← До списку товарів</button>
+        <div class="product-detail-layout">
+        <div class="product-detail-figure">
+          <img class="product-detail-image" id="product-detail-image" alt="">
+        </div>
+          <div class="product-detail-copy">
+            <p class="eyebrow">MotoRia · картка товару</p>
+            <h2 id="product-detail-title" tabindex="-1"></h2>
+            <p class="product-detail-price" id="product-detail-price"></p>
+            <p class="product-detail-description" id="product-detail-description"></p>
+            <button class="product-add product-detail-add" id="add-product-to-cart" type="button">Додати до кошика</button>
+            <h3>Характеристики</h3>
+            <dl class="spec-list" id="product-specifications"></dl>
+            <p class="info-notice">Демонстраційний каталог. Ціну й характеристики перед покупкою потрібно підтвердити у продавця.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-page" id="info-page" aria-labelledby="info-title" hidden>
+        <button class="detail-back" id="back-from-info" type="button">← До каталогу</button>
+        <p class="eyebrow">MotoRia · інформація для покупців</p>
+        <h2 id="info-title" tabindex="-1"></h2>
+        <p class="info-description" id="info-description"></p>
+        <ul class="info-points" id="info-points"></ul>
+        <p class="info-notice" id="info-notice"></p>
+      </section>
+
+      <footer class="catalog-footer">
+        <div class="controls" aria-label="Керування каталогом">
+          <button class="nav-button" type="button" data-direction="-1" aria-label="Попередня сторінка" disabled>←</button>
+          <button class="nav-button" type="button" data-direction="1" aria-label="Наступна сторінка">→</button>
+          <nav class="pagination" aria-label="Сторінки каталогу">
+            <button class="page-dot" type="button" aria-label="Сторінка 1: обкладинка" aria-current="step"></button>
+            <button class="page-dot" type="button" aria-label="Сторінка 2: категорії товарів"></button>
+            <button class="page-dot" type="button" aria-label="Сторінка 3: мотоцикли"></button>
+            <button class="page-dot" type="button" aria-label="Сторінка 4: бренди"></button>
+          </nav>
+        </div>
+        <span class="page-status" aria-live="polite">01 / 04</span>
+      </footer>
+      <p id="keyboard-hint" class="topbar-note">Гортай каталог стрілками на клавіатурі або свайпом</p>
+      <p class="photo-credit">
+        Фото:
+        <a href="https://commons.wikimedia.org/wiki/File:Full-Face_Helmet_9274.jpg" target="_blank" rel="noreferrer">Ashley Pomeroy — «Full-Face Helmet 9274»</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Scorpion_motorcycle_helmet_(1).jpg" target="_blank" rel="noreferrer">Cjp24 — «Scorpion motorcycle helmet (1)»</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Motocross_helmet.JPG" target="_blank" rel="noreferrer">kallerna — «Motocross helmet»</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>);
+        <a href="https://commons.wikimedia.org/wiki/File:Motocross_helmet_early_60s.JPG" target="_blank" rel="noreferrer">Peprovira — «Motocross helmet early 60s»</a> (        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>);
+        Фото мотоциклів — з наданих користувачем знімків. Фото обкладинки —
+        <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash</a>.
+      </p>
     </main>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h2 id="cart-title" tabindex="-1">Кошик</h2>
+          <button class="cart-close" id="close-cart" type="button" aria-label="Закрити кошик">×</button>
+        </div>
+        <div id="cart-view">
+          <ul class="cart-items" id="cart-items" aria-label="Товари у кошику"></ul>
+          <p class="cart-empty" id="cart-empty">Кошик поки порожній. Додайте товари з каталогу.</p>
+          <div class="cart-total">
+            <span>Разом</span>
+            <strong id="cart-total">₴ 0</strong>
+          </div>
+          <button class="cart-checkout" id="cart-checkout" type="button" hidden>Checkout</button>
+          <p class="cart-notice">Демонстраційний кошик: оформлення замовлення ще не підключене.</p>
+        </div>
+        <section class="checkout-view" id="checkout-view" aria-labelledby="checkout-title" hidden>
+          <div class="checkout-header">
+            <button class="checkout-back" id="checkout-back" type="button">← Кошик</button>
+            <h3 id="checkout-title" tabindex="-1">Дані отримувача</h3>
+          </div>
+          <div class="checkout-summary">
+            <h4>Ваше замовлення</h4>
+            <ul class="checkout-summary-list" id="checkout-summary-list"></ul>
+            <p class="checkout-summary-total"><span>Разом</span><strong id="checkout-total"></strong></p>
+          </div>
+          <form class="checkout-form" id="checkout-form" method="dialog">
+            <div class="checkout-fields">
+              <label for="checkout-first-name">Ім’я
+                <input id="checkout-first-name" name="given-name" type="text" autocomplete="given-name" required>
+              </label>
+              <label for="checkout-last-name">Прізвище
+                <input id="checkout-last-name" name="family-name" type="text" autocomplete="family-name" required>
+              </label>
+              <label for="checkout-phone">Номер телефону
+                <input id="checkout-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380000000000" pattern="(?:\+380|0)[0-9]{9}" title="Введіть український номер у форматі +380XXXXXXXXX або 0XXXXXXXXX" required>
+              </label>
+              <label for="checkout-email">Електронна пошта
+                <input id="checkout-email" name="email" type="email" autocomplete="email" required>
+              </label>
+            </div>
+            <label for="checkout-pickup">Відділення або поштомат у місті Рівне
+              <select id="checkout-pickup" name="pickup-point" required>
+                <option value="" selected disabled>Оберіть пункт отримання</option>
+                <option value="rivne-branch-1">Нова пошта — відділення №1, м. Рівне (приклад)</option>
+                <option value="rivne-branch-2">Нова пошта — відділення №2, м. Рівне (приклад)</option>
+                <option value="rivne-branch-3">Нова пошта — відділення №3, м. Рівне (приклад)</option>
+                <option value="rivne-locker-1">Нова пошта — поштомат №1, м. Рівне (приклад)</option>
+              </select>
+            </label>
+            <p class="checkout-delivery-note">Усі пункти в списку позначені як м. Рівне. Це демонстраційні варіанти, а не підтверджені адреси: реальні відділення та наявність потрібно під’єднати через API перевізника.</p>
+            <p class="checkout-privacy-note">Ця форма працює в деморежимі. Дані не надсилаються й не зберігаються.</p>
+            <button class="checkout-submit" type="submit">Перевірити дані</button>
+            <p class="checkout-feedback" id="checkout-feedback" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-main">
+          <section aria-labelledby="footer-about-heading">
+            <a class="wordmark" href="#cover" aria-label="MotoRia — на початок каталогу">MOTO<span>RIA</span></a>
+            <h2 class="footer-heading" id="footer-about-heading">Компанія</h2>
+            <p class="footer-brand-copy">MotoRia — мотоцикли, екіпірування та натхнення для наступної поїздки.</p>
+            <div class="footer-links">
+              <button type="button" data-info="about">Про компанію</button>
+            </div>
+          </section>
+
+          <nav aria-label="Допомога">
+            <h2 class="footer-heading">Допомога</h2>
+            <div class="footer-links">
+              <button type="button" data-info="contacts">Контакти та підтримка</button>
+              <button type="button" data-info="delivery">Доставка й отримання</button>
+              <button type="button" data-info="credit">Оплата частинами</button>
+            </div>
+          </nav>
+
+          <nav aria-label="Сервіси MotoRia">
+            <h2 class="footer-heading">Сервіси</h2>
+            <div class="footer-links">
+              <button type="button" data-info="services">Підбір мотоцикла</button>
+              <button type="button" data-info="offers">Акції та пропозиції</button>
+              <button type="button" data-info="delivery">Доставка</button>
+            </div>
+          </nav>
+
+          <section class="footer-download" aria-labelledby="footer-download-heading">
+            <div>
+              <h2 class="footer-heading" id="footer-download-heading">Застосунок MotoRia</h2>
+              <p>Посилання на завантаження з’являться після публікації застосунку.</p>
+              <div class="download-badges" aria-label="Завантаження застосунку — невдовзі">
+                <span class="download-badge" aria-disabled="true">Google Play<small>Невдовзі</small></span>
+                <span class="download-badge" aria-disabled="true">App Store<small>Невдовзі</small></span>
+              </div>
+            </div>
+            <div class="qr-placeholder" role="img" aria-label="Демонстраційний QR-код. Посилання на застосунок ще не налаштоване.">
+              <svg viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+                <rect width="21" height="21" fill="#f7f8fa"/>
+                <path fill="#10130f" d="M1 1h7v7H1zm1 1v5h5V2zm1 1h3v3H3zM13 1h7v7h-7zm1 1v5h5V2zm1 1h3v3h-3zM1 13h7v7H1zm1 1v5h5v-5zm1 1h3v3H3zM10 1h1v2h-1zm0 4h2v1h-2zm-1 3h2v2H9zm4 0h2v1h-2zm3 0h1v2h-1zm3 0h1v2h-1zM9 11h2v2H9zm3 0h1v1h-1zm2 0h2v2h-2zm4 0h2v1h-2zm-9 3h2v1H9zm3 0h1v2h-1zm2 1h2v1h-2zm3-1h1v2h-1zm-8 3h2v1H9zm4 0h1v2h-1zm3 0h3v1h-3z"/>
+              </svg>
+              <span>QR · невдовзі</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 MotoRia. Демонстраційний каталог.</p>
+          <div class="footer-social-area">
+            <nav class="footer-socials" aria-label="Соціальні мережі">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+              <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
+            </nav>
+            <p class="footer-placeholder-note">Замініть посилання на офіційні профілі MotoRia.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="auth-content">
+        <div class="auth-header">
+          <div>
+            <p class="eyebrow">Радий бачити тебе</p>
+            <h2 id="auth-title">Увійти в MotoRia</h2>
+          </div>
+          <button class="auth-close" id="close-auth" type="button" aria-label="Закрити">×</button>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Дія з обліковим записом">
+          <button class="auth-tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form">Увійти</button>
+          <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1">Реєстрація</button>
+        </div>
+        <form class="auth-form" id="login-form" aria-labelledby="login-tab">
+          <label for="login-email">Електронна пошта<input id="login-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="login-password">Пароль<input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <button class="auth-submit" type="submit">Увійти</button>
+        </form>
+        <form class="auth-form" id="register-form" aria-labelledby="register-tab" hidden>
+          <label for="register-name">Ім'я<input id="register-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="register-email">Електронна пошта<input id="register-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="register-password">Пароль (від 8 символів)<input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="auth-submit" type="submit">Створити акаунт</button>
+        </form>
+        <p class="auth-message" id="auth-message" role="status" hidden></p>
+      </div>
+    </dialog>
+
+    <script>
+      const viewer = document.querySelector(".viewer");
+      const slides = [...viewer.querySelectorAll(".slide")];
+      const dots = [...document.querySelectorAll(".page-dot")];
+      const previousButton = document.querySelector('[data-direction="-1"]');
+      const nextButton = document.querySelector('[data-direction="1"]');
+      const pageStatus = document.querySelector(".page-status");
+      const categoryViewer = document.querySelector(".category-detail");
+      const infoPage = document.querySelector("#info-page");
+      const productGrid = document.querySelector("#product-grid");
+      const detailTitle = document.querySelector("#detail-title");
+      const productDetail = document.querySelector("#product-detail");
+      const productDetailTitle = document.querySelector("#product-detail-title");
+      const productDetailImage = document.querySelector("#product-detail-image");
+      const productDetailPrice = document.querySelector("#product-detail-price");
+      const productDetailDescription = document.querySelector("#product-detail-description");
+      const productSpecifications = document.querySelector("#product-specifications");
+      const cartButton = document.querySelector("#open-cart");
+      const cartCount = document.querySelector("#cart-count");
+      const cartDialog = document.querySelector("#cart-dialog");
+      const cartTitle = document.querySelector("#cart-title");
+      const cartView = document.querySelector("#cart-view");
+      const cartItemList = document.querySelector("#cart-items");
+      const cartEmptyMessage = document.querySelector("#cart-empty");
+      const cartTotal = document.querySelector("#cart-total");
+      const checkoutButton = document.querySelector("#cart-checkout");
+      const checkoutView = document.querySelector("#checkout-view");
+      const checkoutTitle = document.querySelector("#checkout-title");
+      const checkoutSummaryList = document.querySelector("#checkout-summary-list");
+      const checkoutTotal = document.querySelector("#checkout-total");
+      const checkoutForm = document.querySelector("#checkout-form");
+      const checkoutFeedback = document.querySelector("#checkout-feedback");
+      const cartItems = new Map();
+      const catalogFooter = document.querySelector(".catalog-footer");
+      const keyboardHint = document.querySelector("#keyboard-hint");
+      let lastCategoryButton = null;
+      let lastProductButton = null;
+      let lastInfoButton = null;
+      let activeProduct = null;
+      let currentIndex = 0;
+      let touchStartX = null;
+
+      const helmetImages = {
+        airoh: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Full-Face_Helmet_9274.jpg/960px-Full-Face_Helmet_9274.jpg",
+        scorpion: "https://upload.wikimedia.org/wikipedia/commons/8/88/Scorpion_motorcycle_helmet_%281%29.jpg",
+        motocross: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Motocross_helmet.JPG/960px-Motocross_helmet.JPG",
+        vintage: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Motocross_helmet_early_60s.JPG/960px-Motocross_helmet_early_60s.JPG"
+      };
+      const motorcycleImages = {
+        ktm: "../assets/motorcycles/ktm-690-smc-r.png",
+        gasgas: "../assets/motorcycles/gasgas-mc.png",
+        husqvarna: "../assets/motorcycles/husqvarna-701-enduro.png",
+        yamaha: "../assets/motorcycles/yamaha-yz125.png",
+        kaya: "../assets/motorcycles/kaya-512-xb300.png"
+      };
+      const makeProduct = (name, description, price, image, specifications = []) => ({
+        name,
+        description,
+        price,
+        image,
+        specifications
+      });
+
+      const categories = {
+        integral: {
+          title: "Інтегральні шоломи",
+          products: [
+            makeProduct("Шолом інтеграл Road Pro", "Повнолицевий · матовий", "₴ 8 490", helmetImages.airoh, [["Тип", "Інтегральний"], ["Опис", "Повнолицевий корпус"]]),
+            makeProduct("Шолом інтеграл Urban", "Легкий корпус · прозорий візор", "₴ 6 250", helmetImages.scorpion, [["Тип", "Інтегральний"], ["Візор", "Прозорий"]]),
+            makeProduct("Шолом інтеграл Sport", "Вентиляція · знімна підкладка", "₴ 7 790", helmetImages.motocross, [["Тип", "Інтегральний"], ["Особливості", "Вентиляція, знімна підкладка"]])
+          ]
+        },
+        cross: {
+          title: "Кросові шоломи",
+          products: [
+            makeProduct("Шолом кросовий Trail", "Подовжений козирок · вентиляція", "₴ 6 990", helmetImages.motocross, [["Тип", "Кросовий"], ["Особливості", "Подовжений козирок, вентиляція"]]),
+            makeProduct("Шолом ендуро Dirt", "Посилений захист підборіддя", "₴ 8 250", helmetImages.vintage, [["Тип", "Ендуро"], ["Особливості", "Посилений захист підборіддя"]]),
+            makeProduct("Шолом кросовий MX", "Легка оболонка · знімна підкладка", "₴ 5 790", helmetImages.scorpion, [["Тип", "Кросовий"], ["Особливості", "Легка оболонка, знімна підкладка"]])
+          ]
+        },
+        modular: {
+          title: "Модульні шоломи",
+          products: [
+            makeProduct("Шолом модульний Touring", "Підйомна частина · візор", "₴ 9 490", helmetImages.scorpion, [["Тип", "Модульний"], ["Особливості", "Підйомна підборідна частина"]]),
+            makeProduct("Шолом модульний City", "Зручне відкривання · вентиляція", "₴ 7 850", helmetImages.airoh, [["Тип", "Модульний"], ["Особливості", "Зручне відкривання, вентиляція"]]),
+            makeProduct("Шолом модульний Travel", "Сонцезахисний візор · комфорт", "₴ 10 250", helmetImages.motocross, [["Тип", "Модульний"], ["Особливості", "Сонцезахисний візор"]])
+          ]
+        },
+        open: {
+          title: "Відкриті шоломи",
+          products: [
+            makeProduct("Шолом відкритий Classic", "Легкий · для міських поїздок", "₴ 4 490", helmetImages.vintage, [["Тип", "Відкритий"], ["Призначення", "Міські поїздки"]]),
+            makeProduct("Шолом відкритий Retro", "Візор · м'яка підкладка", "₴ 5 250", helmetImages.motocross, [["Тип", "Відкритий"], ["Особливості", "Візор, м'яка підкладка"]]),
+            makeProduct("Шолом відкритий Urban", "Компактний · швидка застібка", "₴ 3 990", helmetImages.scorpion, [["Тип", "Відкритий"], ["Особливості", "Компактний корпус, швидка застібка"]])
+          ]
+        },
+        enduro: {
+          title: "Мотоцикли ендуро",
+          products: [
+            makeProduct(
+              "Husqvarna 701 Enduro",
+              "Універсальне ендуро для довгих маршрутів і складних ґрунтових ділянок. Висока посадка та великі колеса допомагають упевнено переходити з асфальту на бездоріжжя.",
+              "₴ 673 918",
+              motorcycleImages.husqvarna,
+              [["Клас", "Ендуро"], ["Двигун", "4-тактний, 1 циліндр"], ["Робочий об'єм", "692,7 см³"], ["Трансмісія", "6-ступенева механічна"], ["Призначення", "Дороги та бездоріжжя"], ["Примітка", "Параметри залежать від року випуску"]]
+            ),
+            makeProduct(
+              "KAYA 512 XB300",
+              "Практичний ендуро-крос для ґрунтових доріг, лісових маршрутів і щоденних поїздок. У картці — комплектація та гарантія з наданого оголошення.",
+              "₴ 85 399",
+              motorcycleImages.kaya,
+              [["Двигун", "SZ175FMN, OHC, 2 клапани"], ["Робочий об'єм", "Близько 297 см³"], ["Потужність", "26,5 к. с."], ["Клас", "Ендуро-крос"], ["Гарантія в оголошенні", "12 місяців або 6 000 км"], ["Примітка", "Уточнити наявність і комплектацію у продавця"]]
+            )
+          ]
+        },
+        motorcycleCross: {
+          title: "Кросові мотоцикли",
+          products: [
+            makeProduct(
+              "GASGAS MC 250F/350F/450F",
+              "Серія кросових мотоциклів для тренувань і змагань на спеціально підготовлених трасах. На фото представлено три версії: обирай клас двигуна під свій досвід і стиль їзди.",
+              "₴ 404 558",
+              motorcycleImages.gasgas,
+              [["Клас", "Кросовий мотоцикл"], ["Модифікації", "MC 250F, MC 350F, MC 450F"], ["Тип двигуна", "4-тактний, серія F"], ["Об'єм", "Класи 250 / 350 / 450 см³"], ["Призначення", "Мотокрос і закриті траси"], ["Примітка", "Уточнити версію, рік і ціну у продавця"]]
+            ),
+            makeProduct(
+              "Yamaha YZ125",
+              "Легкий кросовий мотоцикл для тренувань і змагального темпу на ґрунтових трасах. Двотактний двигун із системою YPVS допомагає підтримувати тягу в широкому діапазоні обертів.",
+              "₴ 430 500",
+              motorcycleImages.yamaha,
+              [["Клас", "Кросовий мотоцикл"], ["Двигун", "Одноциліндровий, 2-тактний"], ["Робочий об'єм", "125 см³"], ["Система двигуна", "Yamaha YPVS"], ["Споряджена маса", "95 кг (за наданим оголошенням)"], ["Потужність", "В оголошенні не вказана"], ["Призначення", "Ґрунтові траси та мотокрос"]]
+            )
+          ]
+        },
+        supermoto: {
+          title: "Супермото",
+          products: [
+            makeProduct(
+              "KTM 690 SMC R",
+              "Дорожнє супермото для міських маршрутів, віражів і активної їзди асфальтом. Легка супермото-геометрія поєднує маневреність із двигуном класу 690 см³.",
+              "₴ 639 212",
+              motorcycleImages.ktm,
+              [["Клас", "Дорожнє супермото"], ["Двигун", "4-тактний, 1 циліндр"], ["Робочий об'єм", "692,7 см³"], ["Трансмісія", "6-ступенева механічна"], ["Призначення", "Місто та асфальтовані дороги"], ["Примітка", "Параметри залежать від року випуску"]]
+            )
+          ]
+        }
+      };
+
+      const information = {
+        about: {
+          title: "Про MotoRia",
+          description: "MotoRia допомагає знаходити мотоцикли, екіпірування та ідеї для нових маршрутів.",
+          points: [
+            "Переглядай добірку мотоциклів різних класів.",
+            "Порівнюй моделі й уточнюй характеристики перед покупкою.",
+            "Інформація про компанію та реальні пропозиції з'явиться після запуску магазину."
+          ],
+          notice: "Ця сторінка є демонстраційною версією каталогу."
+        },
+        services: {
+          title: "Підбір мотоцикла",
+          description: "Знайди модель під свій стиль їзди: для подорожей, кросових трас або міста.",
+          points: [
+            "Обери категорію мотоцикла в каталозі.",
+            "Порівняй доступні моделі та їхні характеристики.",
+            "Перед купівлею уточни у продавця наявність, ціну й комплектацію."
+          ],
+          notice: "Індивідуальні консультації та оформлення замовлень ще не підключені."
+        },
+        credit: {
+          title: "Кредит і оплата частинами",
+          description: "Обери товар у каталозі та перевір доступні варіанти оплати частинами під час оформлення замовлення.",
+          points: [
+            "Вибери мотоцикл, екіпірування або відповідний розмір шолома.",
+            "Під час реального оформлення перевір пропозиції доступних банків.",
+            "Перед підтвердженням переглянь суму платежу, кількість внесків і повну вартість.",
+            "Підтвердь заявку безпосередньо з банком, якщо умови тобі підходять."
+          ],
+          notice: "Це демонстраційна сторінка: кредитна заявка й оплата не підключені. Відсоткова ставка, строк і переплата залежать від банку та мають бути підтверджені ним до оформлення."
+        },
+        offers: {
+          title: "Акції та спеціальні пропозиції",
+          description: "Тут будуть зібрані актуальні пропозиції на мотоцикли, шоломи й екіпірування, коли магазин підключить дані про товари.",
+          points: [
+            "Перевіряй ціну та опис конкретного товару перед покупкою.",
+            "Термін дії й умови кожної пропозиції мають бути вказані окремо."
+          ],
+          notice: "У цій демоверсії немає активних акцій або реальних залишків товару."
+        },
+        delivery: {
+          title: "Доставка та отримання",
+          description: "Після підключення магазину тут з'являться доступні способи отримання, вартість і терміни доставки.",
+          points: [
+            "Вкажи населений пункт та зручне відділення під час оформлення.",
+            "Звір дані одержувача й оглянь посилку під час отримання."
+          ],
+          notice: "Оформлення замовлень і перевізник не підключені в цій демоверсії."
+        },
+        contacts: {
+          title: "Контакти та допомога",
+          description: "Потрібна допомога з вибором мотоцикла або екіпірування? Перед покупкою звір характеристики конкретної моделі.",
+          points: [
+            "Перевір технічні характеристики моделі та доступну комплектацію.",
+            "Для шолома виміряй окружність голови й звір її з розмірною сіткою виробника.",
+            "Перед замовленням уточни наявність, ціну та умови гарантії."
+          ],
+          notice: "Контактний номер і служба підтримки ще не налаштовані для цієї демонстраційної сторінки."
+        }
+      };
+
+      function getProductAmount(price) {
+        return Number(price.replace(/[^\d]/g, ""));
+      }
+
+      function formatPrice(amount) {
+        return `₴ ${Math.round(amount).toLocaleString("uk-UA")}`;
+      }
+
+      function renderCart() {
+        const entries = [...cartItems.values()];
+        const itemCount = entries.reduce((total, item) => total + item.quantity, 0);
+        const total = entries.reduce((sum, item) => sum + getProductAmount(item.product.price) * item.quantity, 0);
+
+        cartCount.textContent = String(itemCount);
+        cartButton.setAttribute("aria-label", `Кошик: ${itemCount} ${itemCount === 1 ? "товар" : itemCount > 1 && itemCount < 5 ? "товари" : "товарів"}`);
+        cartTotal.textContent = formatPrice(total);
+        cartEmptyMessage.hidden = entries.length > 0;
+        checkoutButton.hidden = entries.length === 0;
+        cartItemList.replaceChildren(...entries.map(({ product, quantity }) => {
+          const item = document.createElement("li");
+          item.className = "cart-item";
+
+          const image = document.createElement("img");
+          image.src = product.image;
+          image.alt = "";
+          image.loading = "lazy";
+
+          const copy = document.createElement("div");
+          copy.className = "cart-item-copy";
+          const name = document.createElement("h3");
+          name.textContent = product.name;
+          const price = document.createElement("p");
+          price.textContent = `${product.price} · Кількість: ${quantity}`;
+          copy.append(name, price);
+
+          const removeButton = document.createElement("button");
+          removeButton.className = "cart-remove";
+          removeButton.type = "button";
+          removeButton.textContent = "Видалити";
+          removeButton.setAttribute("aria-label", `Видалити ${product.name} з кошика`);
+          removeButton.addEventListener("click", () => {
+            cartItems.delete(product.name);
+            renderCart();
+          });
+
+          item.append(image, copy, removeButton);
+          return item;
+        }));
+        checkoutSummaryList.replaceChildren(...entries.map(({ product, quantity }) => {
+          const item = document.createElement("li");
+          item.textContent = `${product.name} × ${quantity} — ${formatPrice(getProductAmount(product.price) * quantity)}`;
+          return item;
+        }));
+        checkoutTotal.textContent = formatPrice(total);
+      }
+
+      function addToCart(product) {
+        const existingItem = cartItems.get(product.name);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cartItems.set(product.name, { product, quantity: 1 });
+        }
+        renderCart();
+      }
+
+      cartButton.addEventListener("click", () => {
+        renderCart();
+        cartTitle.textContent = "Кошик";
+        cartView.hidden = false;
+        checkoutView.hidden = true;
+        cartDialog.showModal();
+        cartTitle.focus();
+      });
+      document.querySelector("#close-cart").addEventListener("click", () => cartDialog.close());
+      checkoutButton.addEventListener("click", () => {
+        renderCart();
+        cartTitle.textContent = "Оформлення замовлення";
+        cartView.hidden = true;
+        checkoutView.hidden = false;
+        checkoutFeedback.hidden = true;
+        checkoutTitle.focus();
+      });
+      document.querySelector("#checkout-back").addEventListener("click", () => {
+        cartTitle.textContent = "Кошик";
+        checkoutView.hidden = true;
+        cartView.hidden = false;
+        checkoutFeedback.hidden = true;
+        cartTitle.focus();
+      });
+      checkoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        checkoutFeedback.textContent = "Дані перевірено у браузері, але замовлення не оформлено: підключення до сервера ще немає. Введені дані не надсилалися та не зберігалися, товари залишилися у кошику.";
+        checkoutFeedback.hidden = false;
+      });
+
+      function showSlide(index, direction = 1) {
+        const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
+        if (nextIndex === currentIndex) return;
+
+        slides[currentIndex].hidden = true;
+        slides[currentIndex].classList.remove("is-forward", "is-back");
+        currentIndex = nextIndex;
+        const activeSlide = slides[currentIndex];
+        activeSlide.hidden = false;
+        activeSlide.classList.add(direction < 0 ? "is-back" : "is-forward");
+
+        dots.forEach((dot, dotIndex) => {
+          if (dotIndex === currentIndex) {
+            dot.setAttribute("aria-current", "step");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+        previousButton.disabled = currentIndex === 0;
+        nextButton.disabled = currentIndex === slides.length - 1;
+        pageStatus.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      }
+
+      previousButton.addEventListener("click", () => showSlide(currentIndex - 1, -1));
+      nextButton.addEventListener("click", () => showSlide(currentIndex + 1, 1));
+      dots.forEach((dot, index) => dot.addEventListener("click", () => showSlide(index, index < currentIndex ? -1 : 1)));
+      document.querySelectorAll("[data-go-to]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          showSlide(Number(link.dataset.goTo), Number(link.dataset.goTo) < currentIndex ? -1 : 1);
+        });
+      });
+
+      document.querySelector(".wordmark").addEventListener("click", (event) => {
+        event.preventDefault();
+        categoryViewer.hidden = true;
+        productDetail.hidden = true;
+        infoPage.hidden = true;
+        viewer.hidden = false;
+        catalogFooter.hidden = false;
+        keyboardHint.hidden = false;
+        showSlide(0, -1);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || !categoryViewer.hidden || !productDetail.hidden || !infoPage.hidden || document.querySelector("#auth-dialog").open) return;
+        if (event.target instanceof HTMLElement && (event.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName))) return;
+        if (event.key === "ArrowRight") showSlide(currentIndex + 1, 1);
+        if (event.key === "ArrowLeft") showSlide(currentIndex - 1, -1);
+      });
+
+      function openCategory(categoryKey, button) {
+        const category = categories[categoryKey];
+        if (!category) return;
+
+        lastCategoryButton = button;
+        detailTitle.textContent = category.title;
+        productGrid.replaceChildren(...category.products.map((product) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const photo = document.createElement("img");
+          photo.src = product.image;
+          photo.alt = product.name;
+          photo.loading = "lazy";
+          const photoContainer = document.createElement("div");
+          photoContainer.className = "product-photo";
+          photoContainer.append(photo);
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+          const productName = document.createElement("h3");
+          productName.textContent = product.name;
+          const productDescription = document.createElement("p");
+          productDescription.textContent = product.description;
+          const price = document.createElement("span");
+          price.className = "product-price";
+          price.textContent = product.price;
+          const openButton = document.createElement("button");
+          openButton.className = "product-open";
+          openButton.type = "button";
+          openButton.textContent = ["enduro", "motorcycleCross", "supermoto"].includes(categoryKey)
+            ? "Дізнатися більше про мотоцикл ↗"
+            : "Дізнатися більше ↗";
+          openButton.addEventListener("click", () => openProduct(product, openButton));
+
+          const addButton = document.createElement("button");
+          addButton.className = "product-add";
+          addButton.type = "button";
+          addButton.textContent = "Додати до кошика";
+          addButton.addEventListener("click", () => addToCart(product));
+
+          const actions = document.createElement("div");
+          actions.className = "product-actions";
+          actions.append(openButton, addButton);
+
+          info.append(productName, productDescription, price, actions);
+          card.append(photoContainer, info);
+          return card;
+        }));
+        viewer.hidden = true;
+        productDetail.hidden = true;
+        catalogFooter.hidden = true;
+        keyboardHint.hidden = true;
+        categoryViewer.hidden = false;
+        detailTitle.focus();
+      }
+
+      function openProduct(product, button) {
+        activeProduct = product;
+        lastProductButton = button;
+        productDetailTitle.textContent = product.name;
+        productDetailPrice.textContent = product.price;
+        productDetailDescription.textContent = product.description;
+        productDetailImage.src = product.image;
+        productDetailImage.alt = product.name;
+        productSpecifications.replaceChildren(...product.specifications.flatMap(([label, value]) => {
+          const term = document.createElement("dt");
+          term.textContent = label;
+          const description = document.createElement("dd");
+          description.textContent = value;
+          return [term, description];
+        }));
+        categoryViewer.hidden = true;
+        productDetail.hidden = false;
+        productDetailTitle.focus();
+      }
+
+      document.querySelector("#add-product-to-cart").addEventListener("click", () => {
+        if (activeProduct) addToCart(activeProduct);
+      });
+
+      document.querySelector("#back-to-products").addEventListener("click", () => {
+        productDetail.hidden = true;
+        categoryViewer.hidden = false;
+        lastProductButton?.focus();
+      });
+
+      document.querySelectorAll("[data-category]").forEach((button) => {
+        button.addEventListener("click", () => openCategory(button.dataset.category, button));
+      });
+      document.querySelector("#back-to-categories").addEventListener("click", () => {
+        categoryViewer.hidden = true;
+        productDetail.hidden = true;
+        viewer.hidden = false;
+        catalogFooter.hidden = false;
+        keyboardHint.hidden = false;
+        lastCategoryButton?.focus();
+      });
+
+      function openInformation(infoKey, button) {
+        const page = information[infoKey];
+        if (!page) return;
+
+        lastInfoButton = button;
+        document.querySelector("#info-title").textContent = page.title;
+        document.querySelector("#info-description").textContent = page.description;
+        document.querySelector("#info-notice").textContent = page.notice;
+        const pointList = document.querySelector("#info-points");
+        pointList.replaceChildren(...page.points.map((point) => {
+          const item = document.createElement("li");
+          item.textContent = point;
+          return item;
+        }));
+        viewer.hidden = true;
+        categoryViewer.hidden = true;
+        catalogFooter.hidden = true;
+        keyboardHint.hidden = true;
+        infoPage.hidden = false;
+        productDetail.hidden = true;
+        document.querySelector("#info-title").focus();
+        infoPage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.querySelectorAll("[data-info]").forEach((button) => {
+        button.addEventListener("click", () => openInformation(button.dataset.info, button));
+      });
+      document.querySelector("#back-from-info").addEventListener("click", () => {
+        infoPage.hidden = true;
+        productDetail.hidden = true;
+        viewer.hidden = false;
+        catalogFooter.hidden = false;
+        keyboardHint.hidden = false;
+        lastInfoButton?.focus();
+      });
+
+      const authDialog = document.querySelector("#auth-dialog");
+      const authMessage = document.querySelector("#auth-message");
+      const loginTab = document.querySelector("#login-tab");
+      const registerTab = document.querySelector("#register-tab");
+      const loginForm = document.querySelector("#login-form");
+      const registerForm = document.querySelector("#register-form");
+
+      function selectAuthMode(mode) {
+        const registering = mode === "register";
+        loginTab.setAttribute("aria-selected", String(!registering));
+        registerTab.setAttribute("aria-selected", String(registering));
+        loginTab.tabIndex = registering ? -1 : 0;
+        registerTab.tabIndex = registering ? 0 : -1;
+        loginForm.hidden = registering;
+        registerForm.hidden = !registering;
+        authMessage.hidden = true;
+        (registering ? registerForm : loginForm).querySelector("input").focus();
+      }
+
+      document.querySelector("#open-auth").addEventListener("click", () => {
+        authMessage.hidden = true;
+        authDialog.showModal();
+        selectAuthMode("login");
+      });
+      document.querySelector("#close-auth").addEventListener("click", () => authDialog.close());
+      loginTab.addEventListener("click", () => selectAuthMode("login"));
+      registerTab.addEventListener("click", () => selectAuthMode("register"));
+      [loginForm, registerForm].forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          authMessage.textContent = "Форма працює в деморежимі: підключення до сервісу акаунтів ще не налаштовано.";
+          authMessage.hidden = false;
+        });
+      });
+
+      viewer.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch") touchStartX = event.clientX;
+      });
+      viewer.addEventListener("pointerup", (event) => {
+        if (touchStartX === null) return;
+        const distance = event.clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(distance) < 50) return;
+        showSlide(currentIndex + (distance < 0 ? 1 : -1), distance < 0 ? 1 : -1);
+      });
+      viewer.addEventListener("pointercancel", () => {
+        touchStartX = null;
+      });
+    </script>
   </body>
 </html>
